@@ -52,4 +52,6 @@ jobs:
         with:
           context: .
           push: true
-          tags: "arkadiusjonczek/renovate:${{ env.DOCKER_IMAGE_TAG }}"
+          tags: |
+            "arkadiusjonczek/renovate:latest"
+            "arkadiusjonczek/renovate:${{ env.DOCKER_IMAGE_TAG }}"
