@@ -7,7 +7,7 @@ RUN apk update && \
 
 WORKDIR /app
 
-RUN npm install -g renovate
+RUN npm install -g renovate osv-offline
 
 FROM cgr.dev/chainguard/wolfi-base:latest
 
@@ -32,5 +32,6 @@ RUN apk update && \
 
 COPY --from=builder /usr/lib/node_modules /usr/lib/node_modules
 COPY --from=builder /usr/local/bin/renovate /usr/local/bin/renovate
+COPY --from=builder /usr/local/bin/osv-offline /usr/local/bin/osv-offline
 
 ENTRYPOINT ["/usr/bin/renovate"]
