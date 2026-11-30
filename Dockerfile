@@ -7,7 +7,7 @@ RUN apk update && \
 
 WORKDIR /app
 
-RUN npm install -g renovate osv-offline
+RUN npm install -g renovate @renovatebot/osv-offline
 
 FROM cgr.dev/chainguard/wolfi-base:latest
 
