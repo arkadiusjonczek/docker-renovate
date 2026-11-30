@@ -31,6 +31,7 @@ RUN apk update && \
         docker
 
 COPY --from=builder /usr/lib/node_modules /usr/lib/node_modules
-RUN ln -s /usr/lib/node_modules/renovate/dist/renovate.js /usr/local/bin/renovate
+RUN mkdir -p /usr/local/bin && \
+    ln -s /usr/lib/node_modules/renovate/dist/renovate.js /usr/local/bin/renovate
 
 ENTRYPOINT ["/usr/local/bin/renovate"]
