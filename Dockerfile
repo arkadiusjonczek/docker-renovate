@@ -33,4 +33,4 @@ RUN apk update && \
 COPY --from=builder /usr/lib/node_modules /usr/lib/node_modules
 COPY --from=builder /usr/local/bin/renovate /usr/local/bin/renovate
 
-ENTRYPOINT ["/usr/bin/renovate"]
+ENTRYPOINT ["/usr/local/bin/renovate"]
