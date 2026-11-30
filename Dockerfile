@@ -30,8 +30,8 @@ RUN apk update && \
         gradle \
         docker
 
-COPY --from=builder /usr/lib/node_modules /usr/lib/node_modules
+COPY --from=builder /usr/local/lib/node_modules /usr/local/lib/node_modules
 RUN mkdir -p /usr/local/bin && \
-    ln -s /usr/lib/node_modules/renovate/dist/renovate.js /usr/local/bin/renovate
+    ln -s /usr/local/lib/node_modules/renovate/dist/renovate.js /usr/local/bin/renovate
 
 ENTRYPOINT ["/usr/local/bin/renovate"]
