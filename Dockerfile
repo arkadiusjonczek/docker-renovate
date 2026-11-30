@@ -7,7 +7,7 @@ RUN apk update && \
 
 WORKDIR /app
 
-RUN npm install -g renovate @renovatebot/osv-offline
+RUN npm install -g --prefix /usr/local renovate @renovatebot/osv-offline
 
 FROM cgr.dev/chainguard/wolfi-base:latest
 
@@ -31,6 +31,6 @@ RUN apk update && \
         docker
 
 COPY --from=builder /usr/lib/node_modules /usr/lib/node_modules
-COPY --from=builder /usr/local/bin/renovate /usr/local/bin/renovate
+RUN ln -s /usr/lib/node_modules/renovate/dist/renovate.js /usr/local/bin/renovate
 
 ENTRYPOINT ["/usr/local/bin/renovate"]
