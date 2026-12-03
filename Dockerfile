@@ -10,7 +10,8 @@ RUN apk update && \
 
 WORKDIR /app
 
-RUN npm install -g --prefix /usr/local renovate @renovatebot/osv-offline re2
+RUN npm install -g --prefix /usr/local renovate @renovatebot/osv-offline && \
+    RE2_DOWNLOAD_FORCE_BUILD=1 npm install -g --prefix /usr/local re2
 
 FROM cgr.dev/chainguard/wolfi-base:latest
 
