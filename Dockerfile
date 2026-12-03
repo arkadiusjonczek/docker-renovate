@@ -3,11 +3,14 @@ FROM cgr.dev/chainguard/wolfi-base:latest AS builder
 RUN apk update && \
     apk add --no-cache \
         nodejs-26 \
-        npm
+        npm \
+        build-base \
+        python3 \
+        re2-dev
 
 WORKDIR /app
 
-RUN npm install -g --prefix /usr/local renovate @renovatebot/osv-offline
+RUN npm install -g --prefix /usr/local renovate @renovatebot/osv-offline re2
 
 FROM cgr.dev/chainguard/wolfi-base:latest
 
