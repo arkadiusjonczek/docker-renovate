@@ -31,7 +31,8 @@ RUN apk update && \
         openjdk-27-jre \
         maven \
         gradle \
-        docker
+        docker \
+        re2
 
 COPY --from=builder /usr/local/lib/node_modules /usr/local/lib/node_modules
 RUN mkdir -p /usr/local/bin && \
