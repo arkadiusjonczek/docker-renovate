@@ -58,6 +58,7 @@ jobs:
         with:
           context: .
           platforms: linux/amd64, linux/arm64
+          no-cache: true
           push: true
           tags: |
             "arkadiusjonczek/renovate:latest"
