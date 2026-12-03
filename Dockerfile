@@ -5,13 +5,11 @@ RUN apk update && \
         nodejs-26 \
         npm \
         build-base \
-        python3 \
-        re2-dev
+        python3
 
 WORKDIR /app
 
-RUN npm install -g --prefix /usr/local renovate @renovatebot/osv-offline && \
-    RE2_DOWNLOAD_FORCE_BUILD=1 npm install -g --prefix /usr/local re2
+RUN npm install -g --prefix /usr/local renovate @renovatebot/osv-offline
 
 FROM cgr.dev/chainguard/wolfi-base:latest
 
@@ -32,8 +30,7 @@ RUN apk update && \
         openjdk-27-jre \
         maven \
         gradle \
-        docker \
-        re2
+        docker
 
 COPY --from=builder /usr/local/lib/node_modules /usr/local/lib/node_modules
 RUN mkdir -p /usr/local/bin && \
