@@ -3,9 +3,7 @@ FROM cgr.dev/chainguard/wolfi-base:latest AS builder
 RUN apk update && \
     apk add --no-cache \
         nodejs-26 \
-        npm \
-        build-base \
-        python3
+        npm
 
 WORKDIR /app
 
