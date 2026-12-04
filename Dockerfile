@@ -5,7 +5,8 @@ RUN apk update && \
         nodejs-26 \
         npm \
         build-base \
-        python-3
+        python-3 \
+        curl
 
 WORKDIR /app
 
