@@ -15,7 +15,7 @@ ARG TARGETARCH
 RUN if [ "$TARGETARCH" = "amd64" ]; then \
   npm install -g --prefix /usr/local --allow-scripts=re2 renovate @renovatebot/osv-offline \
 else \
-  npm install -g --prefix /usr/local renovate @renovatebot/osv-offline \
+  npm install -g --prefix /usr/local renovate @renovatebot/osv-offline; \
 fi
 
 RUN mkdir -p /var/lib/osv-offline && \
