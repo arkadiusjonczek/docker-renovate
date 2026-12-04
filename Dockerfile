@@ -9,7 +9,12 @@ RUN apk update && \
 
 WORKDIR /app
 
-RUN npm install -g --prefix /usr/local --allow-scripts=re2 renovate @renovatebot/osv-offline-db
+RUN npm install -g --prefix /usr/local --allow-scripts=re2 renovate @renovatebot/osv-offline
+
+RUN mkdir -p /var/lib/osv-offline && \
+    curl -fL "https://github.com/renovatebot/osv-offline/releases/latest/download/osv-offline.zip" -o /tmp/osv-offline.zip && \
+    unzip -o /tmp/osv-offline.zip -d /var/lib/osv-offline && \
+    rm /tmp/osv-offline.zip
 
 FROM cgr.dev/chainguard/wolfi-base:latest
 
@@ -36,7 +41,9 @@ COPY --from=builder /usr/local/lib/node_modules /usr/local/lib/node_modules
 RUN mkdir -p /usr/local/bin && \
     ln -s /usr/local/lib/node_modules/renovate/dist/renovate.js /usr/local/bin/renovate
 
+COPY --from=builder /var/lib/osv-offline /var/lib/osv-offline
+
 ENV OSV_OFFLINE_DISABLE_DOWNLOAD=true
-ENV OSV_OFFLINE_ROOT_DIR=/usr/local/lib/node_modules/@renovatebot/osv-offline-db
+ENV OSV_OFFLINE_ROOT_DIR=/var/lib/osv-offline
 
 ENTRYPOINT ["/usr/local/bin/renovate"]
