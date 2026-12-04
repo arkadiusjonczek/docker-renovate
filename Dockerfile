@@ -10,7 +10,13 @@ RUN apk update && \
 
 WORKDIR /app
 
-RUN npm install -g --prefix /usr/local --allow-scripts=re2 renovate @renovatebot/osv-offline
+ARG TARGETARCH
+
+RUN if [ "$TARGETARCH" = "amd64" ]; then \
+  npm install -g --prefix /usr/local --allow-scripts=re2 renovate @renovatebot/osv-offline
+else
+  npm install -g --prefix /usr/local renovate @renovatebot/osv-offline
+fi
 
 RUN mkdir -p /var/lib/osv-offline && \
     curl -fL "https://github.com/renovatebot/osv-offline/releases/latest/download/osv-offline.zip" -o /tmp/osv-offline.zip && \
