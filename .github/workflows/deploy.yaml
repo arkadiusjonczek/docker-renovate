@@ -63,7 +63,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v6
         with:
-          images: ${{ github.repository }}
+          images: arkadiusjonczek/renovate
           tags: |
             type=raw,value=${{ inputs.docker_image_tag }},enable=${{ inputs.docker_image_tag != '' }}
             type=raw,value=latest,enable=${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
