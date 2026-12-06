@@ -18,6 +18,12 @@ on:
 jobs:
   push_to_docker_hub:
     name: Push Docker image to Docker Hub
+    permissions:
+      contents: read
+      security-events: write
+    environment:
+      name: docker-hub
+      url: https://hub.docker.com/layers/${{ github.repository }}/${{ github.ref_name }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out the repo
@@ -53,13 +59,23 @@ jobs:
       - name: Setup Buildx
         uses: docker/setup-buildx-action@v4
 
+      - name: Docker Meta
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: dein-user/dein-image
+          tags: |
+            # 1. Manueller Tag aus workflow_dispatch (nur aktiv, wenn nicht leer)
+            type=raw,value=${{ inputs.docker_image_tag }},enable=${{ inputs.docker_image_tag != '' }}
+            type=raw,value=latest,enable=${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+            type=sha,prefix=
+
       - name: Build and push Docker image
         uses: docker/build-push-action@v7
         with:
           context: .
           platforms: linux/amd64, linux/arm64
           no-cache: true
-          push: true
-          tags: |
-            "arkadiusjonczek/renovate:latest"
-            "arkadiusjonczek/renovate:${{ env.DOCKER_IMAGE_TAG }}"
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
