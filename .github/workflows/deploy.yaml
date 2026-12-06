@@ -63,9 +63,8 @@ jobs:
         id: meta
         uses: docker/metadata-action@v6
         with:
-          images: dein-user/dein-image
+          images: ${{ github.ref_name }}
           tags: |
-            # 1. Manueller Tag aus workflow_dispatch (nur aktiv, wenn nicht leer)
             type=raw,value=${{ inputs.docker_image_tag }},enable=${{ inputs.docker_image_tag != '' }}
             type=raw,value=latest,enable=${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
             type=sha,prefix=
