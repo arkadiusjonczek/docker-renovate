@@ -25,9 +25,13 @@ jobs:
       security-events: write
     environment:
       name: docker-hub
-      url: https://hub.docker.com/layers/${{ github.repository }}/${{ github.ref_name }}
+      url: https://hub.docker.com/layers/arkadiusjonczek/renovate/${{ steps.vars.outputs.short_sha }}
     runs-on: ubuntu-latest
     steps:
+      - name: Set short SHA
+        id: vars
+        run: echo "short_sha=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
       - name: Check out the repo
         uses: actions/checkout@v7
 
