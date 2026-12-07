@@ -56,7 +56,7 @@ jobs:
       - name: Log in to Docker Hub
         uses: docker/login-action@v4
         with:
-          username: arkadiusjonczek
+          username: ${{ vars.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
 
       - name: Setup QEMU
@@ -72,7 +72,7 @@ jobs:
           images: arkadiusjonczek/renovate
           tags: |
             type=raw,value=${{ inputs.docker_image_tag }},enable=${{ inputs.docker_image_tag != '' }}
-            type=raw,value=latest,enable=${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+            type=raw,value=latest,enable=${{ github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'schedule' }}
             type=sha,prefix=
 
       - name: Build and push Docker image
