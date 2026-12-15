@@ -2,7 +2,7 @@ name: Build and Push to Docker Hub
 
 on:
   schedule:
-    - cron: "0 6 * * *"
+    - cron: "15 */4 * * *"
   push:
     branches:
       - main
@@ -27,6 +27,7 @@ jobs:
       name: docker-hub
       url: https://hub.docker.com/layers/arkadiusjonczek/renovate/${{ steps.vars.outputs.short_sha }}
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Set short SHA
         id: vars
